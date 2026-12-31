@@ -13,13 +13,15 @@ var mq=matchMedia('(max-width:700px)'),rm=matchMedia('(prefers-reduced-motion: r
 function prime(){v.muted=true;v.defaultMuted=true;v.playsInline=true;v.autoplay=true;v.loop=true;v.preload='auto';v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','')}
 function s(){b.textContent=v.paused?'Play':'Pause';b.setAttribute('aria-label',v.paused?'Play video':'Pause video')}
 function tryPlay(){if(rm.matches||userPaused||document.hidden)return;prime();var p=v.play();if(p&&p.catch)p.catch(s);s()}
-function apply(){prime();var src=mq.matches?v.dataset.mobileSrc:v.dataset.desktopSrc;v.poster=mq.matches?v.dataset.mobilePoster:v.dataset.desktopPoster;if(v.getAttribute('src')!==src){prime();v.src=src;prime();v.load()}if(rm.matches){v.pause()}else tryPlay();s()}
+function apply(){prime();var src=mq.matches?v.dataset.mobileSrc:v.dataset.desktopSrc;v.poster=mq.matches?v.dataset.mobilePoster:v.dataset.desktopPoster;if(v.getAttribute('src')!==src){f.classList.remove('is-playing');prime();v.src=src;prime();v.load()}if(rm.matches){v.pause()}else tryPlay();s()}
 b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(v.paused){userPaused=false;tryPlay()}else{userPaused=true;v.pause()}s()});
 v.addEventListener('play',s);v.addEventListener('pause',s);
-function ready(){f.classList.add('is-playing');v.classList.add('on');s()}
-v.addEventListener('canplay',function(){ready();tryPlay()});
-v.addEventListener('loadeddata',function(){ready();tryPlay()});
+function ready(){if(!v.paused&&v.currentTime>0.1&&v.readyState>=2){f.classList.add('is-playing');v.classList.add('on')}s()}
+v.addEventListener('canplay',tryPlay);
+v.addEventListener('loadeddata',tryPlay);
 v.addEventListener('playing',ready);
+v.addEventListener('timeupdate',ready);
+v.addEventListener('error',function(){f.classList.remove('is-playing')},true);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)tryPlay()});
 window.addEventListener('pageshow',tryPlay);
 document.addEventListener('touchstart',function(){if(v.paused)tryPlay()},{passive:true});
