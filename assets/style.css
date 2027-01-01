@@ -66,3 +66,87 @@ footer a,.card a,.row a{display:inline-block;padding:12px 0}
 }
 @keyframes rpSlide{0%{opacity:0}4%{opacity:1}20%{opacity:1}24%{opacity:0}100%{opacity:0}}
 @media(max-width:700px) and (prefers-reduced-motion:reduce){.rp-slides img{animation:none}.rp-slides img:nth-child(1){opacity:1}.rp-slides img:not(:nth-child(1)){opacity:0}}
+
+
+/* Filament & Ink — cinematic storefront refresh.
+   Shared styling only; page order, product imagery, links and video remain intact. */
+:root{
+  --bg:#090b0e;--panel:#11151a;--deep:#162433;--blue:#79baff;
+  --ice:#c5def7;--white:#f3f4f5;--body:#b8bec7;--orange:#ff8053;
+  --green:#74dcb9;--amber:#e6b77b;
+  --line:rgba(189,207,224,.14);--surface:#151a20;
+}
+body{font-size:16px;line-height:1.65;background:radial-gradient(ellipse at 50% 0%,#17212b 0,transparent 55rem),var(--bg)}
+h1,h2,h3{line-height:1.04;letter-spacing:-.046em}
+h1{font-size:clamp(3rem,8vw,6.5rem);text-wrap:balance}
+h2{font-size:clamp(2rem,4.6vw,3.75rem);text-wrap:balance}
+h3{font-size:clamp(1.25rem,2vw,1.65rem);line-height:1.13}
+p{margin:0 0 1em}
+.wrap{max-width:1340px;padding-inline:5%}
+header{background:rgba(9,11,14,.93);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+.nav{min-height:74px;gap:24px}
+.logo{font-size:22px;letter-spacing:-.055em}
+nav.links{gap:clamp(12px,1.4vw,22px);align-items:center}
+nav.links a{font-size:13px;white-space:nowrap;color:#b8c0ca;transition:color .18s}
+nav.links a:hover{color:var(--white)}
+.menu-btn{font:700 13px Inter,system-ui,sans-serif;border:1px solid var(--line);border-radius:8px;padding:10px 16px;cursor:pointer}
+.hero{padding:clamp(3.25rem,7vw,6.5rem) 0;background:radial-gradient(ellipse at 80% 45%,rgba(53,93,123,.17),transparent 54%)}
+.hero-split .wrap{gap:clamp(2rem,5vw,5rem)}
+.hero-split h1{font-size:clamp(3.5rem,7.2vw,6.75rem);max-width:9ch}
+.hero-split p:not(.label){color:#d0d5dc;line-height:1.65}
+.hero-split figure{position:relative;min-width:0}
+.hero-split figure img{border-radius:12px;box-shadow:0 18px 60px #0006}
+.label{font-size:11px;letter-spacing:.17em;font-weight:700;color:#a5c9ec;margin-bottom:17px}
+.btn,.card a.btn{min-width:0;height:auto;min-height:48px;padding:13px 22px;border-radius:8px;line-height:1.25;text-align:center;font-size:14px;transition:background .18s,color .18s,border-color .18s;box-shadow:0 5px 20px #0002}
+.btn:hover{background:#c9e0f7;color:#090b0e}
+.btn.ghost{border:1px solid #73839466;box-shadow:none}
+.btn.ghost:hover{background:#243240;color:#f3f4f5;border-color:#89b5db}
+section{padding:clamp(3rem,6vw,6rem) 0;border-top:1px solid var(--line)}
+section h2{margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.grid{gap:clamp(18px,2vw,30px)}
+.g3,.g2{grid-auto-rows:auto}
+.grid>*{min-width:0}
+.card{display:flex;flex-direction:column;background:linear-gradient(145deg,#181d23,#101318);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 38px #0003;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:#89b5db66;box-shadow:0 16px 44px #0005}
+.card img{aspect-ratio:4/3;object-fit:cover}
+.card .pad{padding:clamp(18px,2vw,28px);flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.card .pad>p:not(.label):not(.price){line-height:1.6}
+.card .pad .label{margin-bottom:12px}
+.card .pad .price{margin-top:auto;padding-top:8px;font-size:14px}
+.card .pad>a.btn{width:100%;margin:8px 0 0}
+.card .pad>a:not(.btn){font-size:14px;padding:12px 0 0;color:var(--ice);text-decoration:none}
+.card .pad>a:not(.btn):hover{text-decoration:underline}
+.row{padding:20px 0;border-color:var(--line)}
+.num{color:#80b6e8;font-size:13px;display:inline-block;min-width:34px;font-weight:700;letter-spacing:.08em}
+figure img{border-radius:12px}
+figcaption{letter-spacing:.045em;text-transform:none;color:#9ca7b5;font-size:13px}
+figure video[data-rosterpop-video]{border-radius:12px!important;box-shadow:0 15px 44px #0006}
+.rp-hero{max-width:1340px;padding:24px 5% 0}
+.rp-frame{border-radius:12px;box-shadow:0 16px 50px #0006}
+.rp-toggle{border-radius:8px;background:#0b1015d9;border-color:#aebdca55}
+.faq details{border-color:var(--line);padding:20px 0}
+.faq summary{font-weight:700;line-height:1.45}
+.faq details p{margin:14px 0 0;color:var(--body)}
+footer{padding:clamp(2.5rem,5vw,4rem) 0;border-color:var(--line);background:#080a0d;color:#a5aeb9}
+input,textarea,select{border-radius:8px;border-color:#76889b80;background:#14181e}
+input:focus,textarea:focus,select:focus{outline:2px solid #79baff;outline-offset:2px}
+@media(max-width:1150px){
+  nav.links{display:none;position:absolute;top:74px;left:0;right:0;background:#11151afc;flex-direction:column;align-items:stretch;padding:12px 5% 24px;gap:0;max-height:calc(100dvh - 74px);overflow:auto}
+  nav.links.open{display:flex}
+  nav.links a{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .menu-btn{display:block;min-height:44px}
+}
+@media(min-width:981px){.hero-split .wrap{grid-template-columns:1fr 1fr}.hero-split .btn{min-width:0}}
+@media(max-width:700px){
+  .wrap{padding-inline:6%}
+  .nav{min-height:64px}
+  nav.links{top:64px;max-height:calc(100dvh - 64px)}
+  .rp-hero{padding:0}
+  .rp-frame{border-radius:0;box-shadow:none}
+  .hero-split h1{font-size:clamp(3.5rem,13vw,5rem)}
+  .hero-split .btn{margin:6px 0}
+  .hero-split figure{margin-top:26px}
+  .card .pad{padding:22px}
+}
+@media(max-width:600px){.btn{width:100%;margin-right:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
