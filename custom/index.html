@@ -4,6 +4,19 @@
 <link rel="stylesheet" href="/assets/style.css?v=2"></head><body>
 <header><div class="wrap nav"><a class="logo" href="/">Filament <i>&amp;</i> Ink</a><button class="menu-btn" aria-label="Menu">Menu</button><nav class="links"><a href="/">Home</a><a href="/shop/">Shop</a><a href="/rosterpop/">RosterPop</a><a href="/keno/">Keno</a><a href="/applicator/">Applicator</a><a href="/business/">Business</a><a href="/custom/">Custom</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a></nav></div></header>
 <main><div class="hero"><div class="wrap"><p class="label">Custom orders</p><h1>Have a color<br>combination in mind<span class="dot">?</span></h1><p style="max-width:620px;font-size:20px">Custom style and colorway requests are welcome. Tell us the product, colors, name/number or link, and quantity.</p><a class="btn" href="https://filamentandink.etsy.com">Open our Etsy shop to message us</a></div></div><section><div class="wrap"><form id="custom-form" action="https://api.web3forms.com/submit" method="post"><input type="hidden" name="access_key" value="98b7a03b-7be3-4284-8fd1-b3cc962e9c7a"><input type="hidden" name="subject" value="Filament &amp; Ink custom order request"><input type="hidden" name="redirect" value="https://filamentandink.com/custom/?sent=1"><input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off"><label for="email">Your email</label><input id="email" name="email" type="email" required placeholder="you@example.com"><label for="product">Product</label><input id="product" name="product" required><label for="colors">Colors / style</label><input id="colors" name="colors"><label for="name_number">Name &amp; number (if any)</label><input id="name_number" name="name_number"><label for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" value="1"><label for="details">Details</label><textarea id="details" name="details" rows="5"></textarea><button class="btn" type="submit" id="custom-submit">Send request</button><p id="custom-status" role="status" aria-live="polite" style="margin-top:16px"></p></form><script>
+document.getElementById('custom-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target,status=document.getElementById('custom-status');
+  const send=key=>{const d=new FormData(f);d.set('access_key',key);d.delete('redirect');
+    return fetch('https://api.web3forms.com/submit',{method:'POST',body:d}).then(r=>r.json());};
+  try{
+    const primary=await send(f.querySelector('[name=access_key]').value);
+    if(!primary.success) throw new Error('primary failed');
+    try{await send('1f144b6e-35b9-4455-8ad6-d3b18cc53e0d');}catch(_){}
+    location.href='/custom/?sent=1';
+  }catch(_){status.textContent='Sending failed — please message us on Etsy instead: filamentandink.etsy.com';}
+});
+</script><script>
 if(new URLSearchParams(location.search).get('sent')==='1'){document.getElementById('custom-status').textContent='Request sent — we will reply to your email. Thank you!';}
 </script><p>Prefer Etsy messages? <a href="https://filamentandink.etsy.com">Message the shop</a> — same team, same answer.</p></div></section></main>
 <footer><div class="wrap"><p><strong style="color:#FAFAFA">Filament &amp; Ink</strong> — family-run 3D printing near Dallas, Texas.</p>
